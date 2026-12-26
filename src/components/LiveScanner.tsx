@@ -6,6 +6,7 @@ import {
   CheckCircle2,
   Copy,
   Cpu,
+  Download,
   Fan,
   Flame,
   Gauge,
@@ -50,6 +51,8 @@ interface LiveScannerProps {
 }
 
 const RUN_CMD = 'python agent/pastepulse_agent.py';
+const AGENT_DOWNLOAD_URL = 'https://github.com/thefayid/PastePulse/releases/latest/download/PastePulseAgent.exe';
+const RELEASES_URL = 'https://github.com/thefayid/PastePulse/releases';
 
 export function LiveScanner({
   connState,
@@ -97,15 +100,46 @@ export function LiveScanner({
             Connect Local Telemetry Agent
           </h1>
           <p className="mt-2 text-sm leading-relaxed text-[#5f6368]">
-            Start the open-source companion agent on your computer to read real CPU, GPU, fan speed, and running
-            process telemetry locally in your browser.
+            Download and run the open-source companion agent on your PC (as Administrator for full CPU °C) to read
+            real hardware sensors locally in your browser.
+          </p>
+
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+            <a
+              href={AGENT_DOWNLOAD_URL}
+              className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#1a73e8] px-6 py-2.5 text-sm font-medium text-white shadow-sm transition hover:bg-[#1557b0]"
+            >
+              <Download className="h-4 w-4" />
+              Download Windows Agent (.exe)
+            </a>
+            <button
+              type="button"
+              onClick={onConnect}
+              disabled={connState === 'connecting'}
+              className="inline-flex items-center justify-center gap-2 rounded-lg border border-[#dadce0] bg-white px-5 py-2.5 text-sm font-medium text-[#3c4043] transition hover:bg-[#f1f3f4] disabled:opacity-60"
+            >
+              <RefreshCw className={`h-4 w-4 ${connState === 'connecting' ? 'animate-spin' : ''}`} />
+              {connState === 'connecting' ? 'Connecting…' : 'Connect agent'}
+            </button>
+          </div>
+
+          <p className="mt-3 text-xs text-[#5f6368]">
+            Click <strong>Allow</strong> when your browser prompts for local network access ·{' '}
+            <a
+              href={RELEASES_URL}
+              target="_blank"
+              rel="noreferrer"
+              className="font-medium text-[#1a73e8] hover:underline"
+            >
+              View releases
+            </a>
           </p>
 
           <div className="mt-6 rounded-lg border border-[#dadce0] bg-[#f8f9fa] p-4 text-left">
             <div className="mb-2 flex items-center justify-between text-xs font-medium text-[#5f6368]">
               <span className="inline-flex items-center gap-1.5">
-                <Terminal className="h-3.5 w-3.5 text-[#1a73e8]" />
-                Run in Administrator PowerShell
+                <Terminal className="h-3.5 w-3.5 text-[#5f6368]" />
+                Or run from source (Python)
               </span>
               <button
                 type="button"
@@ -117,29 +151,16 @@ export function LiveScanner({
               </button>
             </div>
             <code className="block overflow-x-auto font-mono text-xs text-[#202124]">{RUN_CMD}</code>
-            <p className="mt-2 text-[11px] text-[#5f6368]">
-              Click <strong>Allow</strong> when your browser prompts for local network access to connect securely
-              over localhost.
-            </p>
           </div>
 
-          <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
-            <button
-              type="button"
-              onClick={onConnect}
-              disabled={connState === 'connecting'}
-              className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#1a73e8] px-6 py-2.5 text-sm font-medium text-white shadow-sm transition hover:bg-[#1557b0] disabled:opacity-60"
-            >
-              <RefreshCw className={`h-4 w-4 ${connState === 'connecting' ? 'animate-spin' : ''}`} />
-              {connState === 'connecting' ? 'Connecting…' : 'Connect agent'}
-            </button>
+          <div className="mt-4">
             <button
               type="button"
               onClick={onOpenSetup}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[#dadce0] bg-white px-4 py-2.5 text-sm font-medium text-[#3c4043] transition hover:bg-[#f1f3f4]"
+              className="inline-flex items-center gap-1.5 text-xs font-medium text-[#5f6368] hover:text-[#1a73e8]"
             >
-              <Settings2 className="h-4 w-4 text-[#5f6368]" />
-              Setup guide
+              <Settings2 className="h-3.5 w-3.5" />
+              Sensor setup &amp; privacy guide
             </button>
           </div>
         </div>
