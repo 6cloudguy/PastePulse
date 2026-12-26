@@ -21,7 +21,7 @@ Everything you need — **live scanning, setup instructions, history, comparison
 
 ### Linux
 1. Open **[https://thefayid.github.io/PastePulse/](https://thefayid.github.io/PastePulse/)**.
-2. Download **PastePulseAgent-linux-x64** (`chmod +x PastePulseAgent-linux-x64 && ./PastePulseAgent-linux-x64`), or run from source:
+2. Download **PastePulseAgent-linux-x64** and run it (`chmod +x PastePulseAgent-linux-x64 && ./PastePulseAgent-linux-x64`), or run from source:
    ```bash
    pip install -r agent/requirements.txt
    python3 agent/pastepulse_agent.py
