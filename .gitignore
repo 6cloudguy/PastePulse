@@ -31,3 +31,7 @@ __pycache__/
 agent/build/
 agent/dist/
 *.spec
+
+# .NET Companion Agent build artifacts
+agent-dotnet/bin/
+agent-dotnet/obj/
