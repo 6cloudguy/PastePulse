@@ -19,13 +19,19 @@ Real-time PC and laptop thermal health diagnostics — combining a clean, privac
 
 ## Quick Start
 
-### 1. Start the local companion agent
+### Windows (Recommended — One Download)
+1. Install the Defender-safe **PawnIO** driver once (PowerShell as Administrator):
+   ```powershell
+   winget install namazso.PawnIO
+   ```
+2. Download **[PastePulseAgent.exe](https://github.com/thefayid/PastePulse/releases/latest/download/PastePulseAgent.exe)** and run it (accept the Administrator prompt).
+3. Open **[https://thefayid.github.io/PastePulse/](https://thefayid.github.io/PastePulse/)**, click **Allow** for local network access, and run a **60s scan**!
+
+### Developers / Linux (Python Source Agent)
 ```bash
 pip install -r agent/requirements.txt
 python agent/pastepulse_agent.py
 ```
-
-> **Windows tip:** Run the terminal **as Administrator** for Windows ACPI CPU temperature readings. Keep **LibreHardwareMonitor** open with WMI enabled for full per-core temps, CPU package power (`W`), GPU hotspot delta, and fan RPM.
 
 ### 2. Run the web dashboard locally
 ```bash

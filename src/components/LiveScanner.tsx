@@ -305,7 +305,7 @@ export function LiveScanner({
                 </span>
                 {latest && latest.cpuTempC === null && (
                   <span className="inline-flex items-center gap-1 rounded-full bg-[#fef7e0] px-2.5 py-0.5 font-medium text-[#b06000]">
-                    <AlertTriangle className="h-3.5 w-3.5" /> CPU °C requires Admin or LibreHardwareMonitor
+                    <AlertTriangle className="h-3.5 w-3.5" /> CPU °C requires PawnIO driver
                   </span>
                 )}
               </div>
@@ -344,7 +344,11 @@ export function LiveScanner({
                 icon: Flame,
                 iconColor: 'text-[#d93025]',
                 val: waitingFirstTick ? '…' : latest?.gpuCoreTempC != null ? `${latest.gpuCoreTempC.toFixed(0)}°C` : '—',
-                sub: waitingFirstTick ? 'Reading' : `Load ${latest?.gpuUsagePct?.toFixed(0) ?? '—'}%`,
+                sub: waitingFirstTick
+                  ? 'Reading'
+                  : latest?.gpuHotspotTempC != null && latest.gpuCoreTempC != null
+                    ? `Hotspot ${latest.gpuHotspotTempC.toFixed(1)}°C (Δ ${(latest.gpuHotspotTempC - latest.gpuCoreTempC).toFixed(1)}°C)`
+                    : `Load ${latest?.gpuUsagePct?.toFixed(0) ?? '—'}%`,
               },
               {
                 label: 'GPU power',

@@ -18,8 +18,8 @@ interface SetupViewProps {
   onReconnect: () => void;
 }
 
+const PAWNIO_CMD = 'winget install namazso.PawnIO';
 const ADMIN_CMD = 'python agent/pastepulse_agent.py';
-const EXE_CMD = '.\\agent\\build_exe.ps1';
 
 export function SetupView({ sensorStatus, onReconnect }: SetupViewProps) {
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
@@ -137,7 +137,32 @@ export function SetupView({ sensorStatus, onReconnect }: SetupViewProps) {
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2 text-sm font-semibold text-[#202124]">
               <Terminal className="h-4 w-4 text-[#1a73e8]" />
-              Run Agent as Administrator
+              Install PawnIO Driver (Required for CPU °C)
+            </div>
+            <button
+              type="button"
+              onClick={() => copyText('pawnio', PAWNIO_CMD)}
+              className="inline-flex items-center gap-1 rounded-md border border-[#dadce0] bg-white px-2.5 py-1 text-xs font-medium text-[#3c4043] hover:bg-[#f1f3f4]"
+            >
+              {copiedKey === 'pawnio' ? <Check className="h-3.5 w-3.5 text-[#137333]" /> : <Copy className="h-3.5 w-3.5" />}
+              {copiedKey === 'pawnio' ? 'Copied' : 'Copy'}
+            </button>
+          </div>
+          <pre className="mt-3 overflow-x-auto rounded-lg border border-[#dadce0] bg-[#f8f9fa] p-3 font-mono text-[11px] text-[#202124]">
+            {PAWNIO_CMD}
+          </pre>
+          <p className="mt-2.5 text-xs leading-relaxed text-[#5f6368]">
+            Modern <strong className="text-[#202124]">LibreHardwareMonitorLib</strong> uses the Defender-safe PawnIO
+            driver to read CPU die temps, per-core deltas, clocks, and wattage. Run once in Administrator PowerShell,
+            then restart <code className="font-mono text-[11px]">PastePulseAgent.exe</code>.
+          </p>
+        </div>
+
+        <div className="surface-card p-5">
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex items-center gap-2 text-sm font-semibold text-[#202124]">
+              <Terminal className="h-4 w-4 text-[#1a73e8]" />
+              Or Run Python Source Agent
             </div>
             <button
               type="button"
@@ -152,32 +177,8 @@ export function SetupView({ sensorStatus, onReconnect }: SetupViewProps) {
             {ADMIN_CMD}
           </pre>
           <p className="mt-2.5 text-xs leading-relaxed text-[#5f6368]">
-            Windows restricts low-level thermal sensors to elevated terminals. Close any existing agent window before
-            launching from an Administrator PowerShell prompt.
-          </p>
-        </div>
-
-        <div className="surface-card p-5">
-          <div className="flex items-center justify-between gap-2">
-            <div className="flex items-center gap-2 text-sm font-semibold text-[#202124]">
-              <Terminal className="h-4 w-4 text-[#1a73e8]" />
-              Build Standalone Windows Executable
-            </div>
-            <button
-              type="button"
-              onClick={() => copyText('exe', EXE_CMD)}
-              className="inline-flex items-center gap-1 rounded-md border border-[#dadce0] bg-white px-2.5 py-1 text-xs font-medium text-[#3c4043] hover:bg-[#f1f3f4]"
-            >
-              {copiedKey === 'exe' ? <Check className="h-3.5 w-3.5 text-[#137333]" /> : <Copy className="h-3.5 w-3.5" />}
-              {copiedKey === 'exe' ? 'Copied' : 'Copy'}
-            </button>
-          </div>
-          <pre className="mt-3 overflow-x-auto rounded-lg border border-[#dadce0] bg-[#f8f9fa] p-3 font-mono text-[11px] text-[#202124]">
-            {EXE_CMD}
-          </pre>
-          <p className="mt-2.5 text-xs leading-relaxed text-[#5f6368]">
-            For per-core temps, CPU wattage, and fan RPM on Windows, keep <strong>LibreHardwareMonitor</strong> open
-            in the background with WMI enabled — PastePulse reads it automatically.
+            Alternative for developers or Linux (<code className="font-mono text-[11px]">/sys/class/hwmon</code>).
+            Requires <code className="font-mono text-[11px]">pip install -r agent/requirements.txt</code>.
           </p>
         </div>
       </div>

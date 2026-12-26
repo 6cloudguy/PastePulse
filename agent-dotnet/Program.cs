@@ -185,7 +185,7 @@ internal static class Program
 {
     private const string Host = "127.0.0.1";
     private const int Port = 47321;
-    private const string Version = "2.0.0";
+    private const string Version = "2.0.1";
     private static readonly string[] AllowedOrigins = ["localhost", "127.0.0.1", "github.io"];
 
     private static readonly JsonSerializerOptions JsonOpts = new()
@@ -282,7 +282,7 @@ internal static class Program
                         else if ((nl.Contains("core #") || nl.Contains("p-core #") || nl.Contains("e-core #")) && !nl.Contains("distance"))
                             coreTemps[name] = Math.Round(val, 1);
                     }
-                    else if (s.SensorType == SensorType.Power && val >= 0)
+                    else if (s.SensorType == SensorType.Power && val > 0)
                     {
                         if (nl.Contains("cpu package") || nl == "package" || nl.Contains("cpu ppt"))
                             cpuPowerW = Math.Round(val, 1);
@@ -365,10 +365,16 @@ internal static class Program
             : null;
 
         var notes = new List<string>();
-        if (cpuTempC == null && !isAdmin)
-            notes.Add("Run PastePulseAgent.exe as Administrator to unlock CPU die temperature, core deltas, watts, and fan RPM.");
+        if (cpuTempC == null)
+        {
+            notes.Add(isAdmin
+                ? "Install the PawnIO driver (winget install namazso.PawnIO) and restart PastePulseAgent.exe to unlock CPU die temp, per-core deltas, clocks, and watts."
+                : "Run PastePulseAgent.exe as Administrator (with PawnIO installed) to unlock CPU die temp, core deltas, watts, and fan RPM.");
+        }
         else if (fanRpm == null)
+        {
             notes.Add("Fan RPM is not exposed by this system's Embedded Controller/BIOS.");
+        }
 
         return new
         {
@@ -567,6 +573,7 @@ internal static class Program
         Console.WriteLine($"  GPU      : {gpuName}");
         Console.WriteLine($"  Admin    : {(isAdmin ? "Yes (full hardware sensors active)" : "No")}");
         Console.WriteLine("  Privacy  : Localhost ONLY — zero external network calls.");
+        Console.WriteLine("  Tip      : If CPU °C shows blank, run: winget install namazso.PawnIO");
         Console.WriteLine("  Open     : https://thefayid.github.io/PastePulse/");
         Console.WriteLine("  Keep this window open while scanning. Press Ctrl+C to stop.");
         Console.WriteLine("============================================================");
