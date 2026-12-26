@@ -1,84 +1,40 @@
 # PastePulse
 
-Real-time PC and laptop thermal health diagnostics — combining a clean, privacy-first web dashboard with a lightweight, open-source local companion agent.
+Real-time PC and laptop thermal paste health checker — private, accurate, and runs locally on your device.
 
-- **100% Real Telemetry** — zero synthetic readings or fake temperatures. Missing sensors display `—`, and incomplete scans return **Inconclusive** instead of a false healthy score.
-- **100% Local & Private** — the agent binds strictly to `127.0.0.1:47321` (localhost only). No data leaves your computer.
-- **GitHub Pages Ready** — static React + Vite frontend with automated deployment workflow (`.github/workflows/deploy.yml`).
+### Open the app: **[https://thefayid.github.io/PastePulse/](https://thefayid.github.io/PastePulse/)**
 
----
-
-## Features
-
-- **Scanner** — Live telemetry dashboard with auto-connect, auto-detection of Intel/AMD CPU architectures (`TjMax`), duration presets (`30s` / `60s` / `120s`), guided `Idle → Load → Cool-down` scan, live chart, and top running processes (*is heat justified?*).
-- **Diagnostic Report** — Health score gauge, evidence-grounded verdict, root-cause likelihood breakdown, `TjMax` reference line, per-core load chart (when exposed), prioritized next steps, JSON export, and print/PDF support.
-- **History & Compare** — Automatically stores completed scans locally (`localStorage`). Select any two scans to compare **Before vs. After** servicing (`°C`, core delta, `°C/W`, spike & cool-down speed).
-- **Sensor Setup** — Live checklist showing exactly which hardware sensors are active vs. blocked, plus copy-paste setup commands.
+Everything you need — **live scanning, setup instructions, history, comparison, and downloadable reports** — is built right into the website.
 
 ---
 
 ## Quick Start
 
-### Windows (Recommended — One Download)
-1. Install the Defender-safe **PawnIO** driver once (PowerShell as Administrator):
+1. Open **[https://thefayid.github.io/PastePulse/](https://thefayid.github.io/PastePulse/)**.
+2. Click **Download Windows Agent (.exe)** and run it (accept the Administrator prompt).
+3. *(First time only, for full CPU °C / core deltas / wattage)* Run once in Administrator PowerShell:
    ```powershell
    winget install namazso.PawnIO
    ```
-2. Download **[PastePulseAgent.exe](https://github.com/thefayid/PastePulse/releases/latest/download/PastePulseAgent.exe)** and run it (accept the Administrator prompt).
-3. Open **[https://thefayid.github.io/PastePulse/](https://thefayid.github.io/PastePulse/)**, click **Allow** for local network access, and run a **60s scan**!
+4. Click **Allow** when your browser asks for local network access, then click **Start 60s Scan**.
 
-### Developers / Linux (Python Source Agent)
-```bash
-pip install -r agent/requirements.txt
-python agent/pastepulse_agent.py
-```
+---
 
-### 2. Run the web dashboard locally
+## Highlights
+
+- **Real Hardware Data** — zero fake or estimated temperatures; missing sensors show `—`.
+- **100% Local & Private** — runs strictly on `127.0.0.1`; nothing is uploaded anywhere.
+- **Full Diagnostics** — CPU package °C, per-core delta, GPU core & hotspot Δ, wattage, running apps, scan history, and before/after comparison.
+
+---
+
+## For Developers
+
 ```bash
 npm install
-npm run dev
-```
-Open `http://localhost:5173/` — it connects to the local agent automatically.
-
----
-
-## Sensor Support
-
-| Sensor | Source | Admin Needed? |
-| :--- | :--- | :---: |
-| CPU load %, clocks & top running apps | `psutil` | No |
-| NVIDIA GPU temp, power & utilization | `nvidia-smi` | No |
-| CPU die °C, per-core Δ, watts, fan RPM, GPU hotspot | LibreHardwareMonitor / OpenHardwareMonitor WMI | Run LHM |
-| Windows CPU thermal zone fallback | `MSAcpi_ThermalZoneTemperature` | Yes (Admin) |
-| Linux CPU temp & fan RPM | `/sys/class/hwmon` | No |
-
----
-
-## Scripts
-
-```bash
-npm test       # Run Vitest unit test suite
-npm run lint   # Run oxlint
-npm run build  # Type-check and build dist/
+npm run dev      # Start local web dev server
+npm test         # Run unit tests
+npm run build    # Build production dist/
 ```
 
-To package a standalone Windows executable for the agent:
-```powershell
-.\agent\build_exe.ps1
-```
-
----
-
-## Deploying to GitHub Pages
-
-1. Push this repository to GitHub (`main` branch).
-2. Open **Settings → Pages → Build and deployment → Source: GitHub Actions**.
-3. The included `.github/workflows/deploy.yml` builds and publishes `dist/` automatically on every push to `main`.
-
-> **Note:** When using the HTTPS `github.io` site, click **Allow** if Chromium/Edge prompts for local network access to reach `ws://127.0.0.1:47321`.
-
----
-
-## Limitations
-
-Software telemetry infers cooling degradation from thermal patterns and cannot physically inspect thermal paste. Always verify findings with full sensors before opening a laptop or desktop.
+The C#/.NET 8 companion agent (`agent-dotnet/`, bundling `LibreHardwareMonitorLib`) is built and released automatically on every `v*` tag push via GitHub Actions. An optional Python source agent is also available in `agent/`.
